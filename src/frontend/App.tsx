@@ -21,7 +21,6 @@ import UploadedLogFilesList from './screens/Settings/sections/LogSettings/compon
 import { TourProvider } from './state/TourContext'
 import { InstallGameWrapper } from './screens/Library/components/InstallModal'
 import { SettingsModalWrapper } from './screens/Settings/components/SettingsModal'
-import AnalyticsDialog from './screens/Settings/components/AnalyticsDialog'
 import ConsoleComboListener from './screens/ConsoleMode/components/ConsoleComboListener'
 
 function Root() {
@@ -113,7 +112,6 @@ function Root() {
               <LogFileUploadDialog />
               <UploadedLogFilesList />
               <Outlet />
-              <AnalyticsDialog />
             </main>
             <div className="controller">
               <ControllerHints />

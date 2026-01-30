@@ -28,7 +28,6 @@ import {
   UseFramelessWindow,
   WinePrefixesBasePath,
   PlaytimeSync,
-  AnalyticsOptIn,
   BackupSaves
 } from '../../components'
 
@@ -93,7 +92,6 @@ export default function GeneralSettings() {
         title={t('settings.section.privacy', 'Privacy')}
       >
         <DiscordRPC />
-        <AnalyticsOptIn />
       </SettingsCard>
     </div>
   )
