@@ -424,7 +424,7 @@ class GlobalConfigV0 extends GlobalConfig {
       useOptiScaler: false,
       umuGameId: '',
       disableProtonFixes: false,
-      enableWoW64: false,
+      enableWoW64: true,
       eacRuntime: isLinux,
       gamepadRepeatDelay: 50,
       gamepadInitialRepeatDelay: 300,
