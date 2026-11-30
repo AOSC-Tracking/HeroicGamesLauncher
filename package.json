@@ -21,7 +21,6 @@
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@12.5.1",
   "scripts": {
     "start": "electron-vite dev --watch",
     "codecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.storybook.json",
