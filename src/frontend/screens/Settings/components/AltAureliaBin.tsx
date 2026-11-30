@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useSetting from 'frontend/hooks/useSetting'
 import { PathSelectionBox } from 'frontend/components/UI'
+import { defaultBinaryPaths } from 'common/constants'
 
 const AltAureliaBin = () => {
   const { t } = useTranslation()
@@ -34,10 +35,7 @@ const AltAureliaBin = () => {
       type="file"
       onPathChange={setAltAureliaBin}
       path={altAureliaBin}
-      placeholder={t(
-        'placeholder.alt-aurelia-bin',
-        'Using built-in Aurelia binary...'
-      )}
+      placeholder={defaultBinaryPaths.aurelia}
       pathDialogTitle={t('box.choose-aurelia-binary', 'Select Aurelia binary')}
       afterInput={
         aureliaVersion ? (

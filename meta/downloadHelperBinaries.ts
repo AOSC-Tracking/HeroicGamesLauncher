@@ -138,6 +138,8 @@ async function downloadGithubAssets(
   return Promise.all(downloadPromises)
 }
 
+
+/*
 async function downloadLegendary() {
   return downloadGithubAssets(
     'legendary',
@@ -191,6 +193,7 @@ async function downloadNile() {
     }
   })
 }
+*/
 
 // The dummy service ships as a zip that also contains a standalone installer
 // script and a permissions helper; only the service binary itself is used.
@@ -223,7 +226,8 @@ async function downloadGalaxyCommunicationDummy() {
 
 async function downloadComet() {
   return Promise.all([
-    downloadGalaxyCommunicationDummy(),
+    downloadGalaxyCommunicationDummy()
+    /*
     downloadGithubAssets('comet', 'imLinguin/comet', RELEASE_TAGS['comet'], {
       x64: {
         linux: 'comet-x86_64-unknown-linux-gnu',
@@ -236,6 +240,7 @@ async function downloadComet() {
         win32: 'comet-aarch64-pc-windows-msvc.exe'
       }
     })
+    */
   ])
 }
 
@@ -297,6 +302,7 @@ async function downloadButlerForChannel(
   console.log('Done downloading butler for', platform, arch)
 }
 
+/*
 async function downloadButler() {
   const promises: Promise<void>[] = []
   for (const [arch, byPlatform] of Object.entries(BUTLER_CHANNELS)) {
@@ -332,6 +338,7 @@ async function downloadAurelia() {
     }
   )
 }
+*/
 
 async function downloadEpicIntegration() {
   return downloadGithubAssets(
@@ -395,7 +402,8 @@ async function main() {
     return
   }
 
-  const binariesToDownload = await compareDownloadedTags()
+  // const binariesToDownload = await compareDownloadedTags()
+  const binariesToDownload = ['comet', 'epic-integration']
   if (!binariesToDownload.length) {
     console.log('Nothing to download, binaries are up-to-date')
     return
@@ -404,19 +412,25 @@ async function main() {
   console.log('Downloading:', binariesToDownload)
   const promisesToAwait: Promise<unknown>[] = []
 
+  /*
   if (binariesToDownload.includes('legendary'))
     promisesToAwait.push(downloadLegendary())
   if (binariesToDownload.includes('gogdl'))
     promisesToAwait.push(downloadGogdl())
   if (binariesToDownload.includes('nile')) promisesToAwait.push(downloadNile())
+  */
   if (binariesToDownload.includes('comet'))
     promisesToAwait.push(downloadComet())
+  /*
   if (binariesToDownload.includes('aurelia'))
     promisesToAwait.push(downloadAurelia())
+  */
   if (binariesToDownload.includes('epic-integration'))
     promisesToAwait.push(downloadEpicIntegration())
+  /*
   if (binariesToDownload.includes('butler'))
     promisesToAwait.push(downloadButler())
+  */
 
   await Promise.all(promisesToAwait)
 
